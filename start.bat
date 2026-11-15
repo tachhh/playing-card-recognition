@@ -1,7 +1,5 @@
 @echo off
-REM Quick Start Menu - Playing Card Recognition Project
-REM Auto-activates virtual environment
-
+REM Quick Start Menu - Playing Card Recognition
 title Playing Card Recognition - Quick Start
 
 :menu
@@ -11,7 +9,7 @@ echo   PLAYING CARD RECOGNITION - QUICK START
 echo ============================================================
 echo.
 echo   1. Run Camera (Real-time Detection)
-echo   2. Test with Real Images
+echo   2. Test with Dataset Images
 echo   3. Quick Model Test
 echo   4. Train Model
 echo   5. Download Dataset
@@ -29,11 +27,19 @@ if /i "%choice%"=="3" goto test_quick
 if /i "%choice%"=="4" goto train
 if /i "%choice%"=="5" goto download
 if /i "%choice%"=="Q" goto quit
-if /i "%choice%"=="q" goto quit
 
-echo Invalid choice! Please try again.
+echo Invalid choice. Please try again.
 timeout /t 2 > nul
 goto menu
+
+:activate_env
+cd /d "%~dp0"
+if exist ".venv\Scripts\activate.bat" (
+    call ".venv\Scripts\activate.bat"
+) else (
+    echo [INFO] No local .venv found; using system Python.
+)
+exit /b 0
 
 :camera
 cls
@@ -41,10 +47,8 @@ echo ========================================
 echo  Starting Camera App...
 echo ========================================
 echo.
-cd /d C:\playing-card-recognition\playing-card-recognition
-call C:\playing-card-recognition\.venv\Scripts\activate.bat
+call :activate_env
 python camera_simple.py
-call C:\playing-card-recognition\.venv\Scripts\deactivate.bat
 echo.
 pause
 goto menu
@@ -52,13 +56,11 @@ goto menu
 :test_real
 cls
 echo ========================================
-echo  Testing with Real Images...
+echo  Testing with Dataset Images...
 echo ========================================
 echo.
-cd /d C:\playing-card-recognition\playing-card-recognition
-call C:\playing-card-recognition\.venv\Scripts\activate.bat
+call :activate_env
 python diagnostics\test_real_image.py
-call C:\playing-card-recognition\.venv\Scripts\deactivate.bat
 echo.
 pause
 goto menu
@@ -69,10 +71,8 @@ echo ========================================
 echo  Quick Model Test...
 echo ========================================
 echo.
-cd /d C:\playing-card-recognition\playing-card-recognition
-call C:\playing-card-recognition\.venv\Scripts\activate.bat
+call :activate_env
 python diagnostics\quick_model_test.py
-call C:\playing-card-recognition\.venv\Scripts\deactivate.bat
 echo.
 pause
 goto menu
@@ -83,15 +83,11 @@ echo ========================================
 echo  Training Model...
 echo ========================================
 echo.
-echo WARNING: This will take 2-3 hours!
-echo.
-set /p confirm="Continue? (Y/N): "
+set /p confirm="Training takes ~2-3 hours on CPU. Continue? (Y/N): "
 if /i not "%confirm%"=="Y" goto menu
 echo.
-cd /d C:\playing-card-recognition\playing-card-recognition
-call C:\playing-card-recognition\.venv\Scripts\activate.bat
+call :activate_env
 python train_cnn_model.py
-call C:\playing-card-recognition\.venv\Scripts\deactivate.bat
 echo.
 pause
 goto menu
@@ -102,10 +98,8 @@ echo ========================================
 echo  Download Dataset...
 echo ========================================
 echo.
-cd /d C:\playing-card-recognition\playing-card-recognition
-call C:\playing-card-recognition\.venv\Scripts\activate.bat
+call :activate_env
 python download_dataset.py
-call C:\playing-card-recognition\.venv\Scripts\deactivate.bat
 echo.
 pause
 goto menu
@@ -113,7 +107,7 @@ goto menu
 :quit
 cls
 echo.
-echo Thank you for using Playing Card Recognition!
+echo Exiting Playing Card Recognition.
 echo.
-timeout /t 2 > nul
+timeout /t 1 > nul
 exit

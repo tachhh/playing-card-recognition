@@ -24,10 +24,11 @@ models/*.h5
 models/card_classifier_*.pth
 *.onnx
 
-# Dataset (too large for GitHub)
+# Dataset & local machine path reference
 data/Cards/
 data/merged_dataset/
 data/new_dataset/
+data/dataset_path.txt
 data/*.zip
 *.zip
 
@@ -41,24 +42,16 @@ captured_cards/*.jpg
 captured_cards/*.png
 !captured_cards/README.md
 
-# IDE
+# IDE & OS
 .vscode/
 .idea/
 *.swp
 *.swo
-
-# OS
 .DS_Store
 Thumbs.db
 
-# Test directories
+# Test directories & large CSV
 test/
 train/
 valid/
-
-# CSV files with large data
 cards.csv
-
-# App cache
-app/__pycache__/
-app/*.pyc
